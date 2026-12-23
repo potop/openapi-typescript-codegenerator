@@ -41,6 +41,9 @@
         "dist/index.js",
         "types/index.d.ts"
     ],
+    "engines": {
+        "node": ">=22.12.0"
+    },
     "scripts": {
         "clean": "rimraf ./dist ./test/generated ./test/e2e/generated ./samples/generated ./coverage ./node_modules/.cache",
         "build": "rollup --config --environment NODE_ENV:development",

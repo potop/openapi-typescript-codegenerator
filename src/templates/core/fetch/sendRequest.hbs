@@ -20,6 +20,10 @@ export const sendRequest = async (
 		request.redirect = config.REDIRECT;
 	}
 
+	if (config.KEEPALIVE) {
+		request.keepalive = true;
+	}
+
 	if (config.WITH_CREDENTIALS) {
 		request.credentials = config.CREDENTIALS;
 	}

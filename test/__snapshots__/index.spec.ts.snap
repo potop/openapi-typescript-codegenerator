@@ -393,6 +393,7 @@ export type OpenAPIConfig = {
     ON_CACHE_TIMEOUT?: ((operation: CacheErrorOperation, cacheKey: string, pending: Promise<unknown>) => void) | undefined;
     SMART_DOWNLOAD?: boolean | undefined;
     REDIRECT?: RequestRedirect | undefined;
+    KEEPALIVE?: boolean | undefined;
     ON_OPAQUE_REDIRECT?: ((response: Response) => void) | undefined;
 };
 
@@ -413,6 +414,7 @@ export const OpenAPI: OpenAPIConfig = {
     ON_CACHE_TIMEOUT: undefined,
     SMART_DOWNLOAD: false,
     REDIRECT: undefined,
+    KEEPALIVE: undefined,
     ON_OPAQUE_REDIRECT: undefined,
 };
 "
@@ -633,6 +635,10 @@ export const sendRequest = async (
 
     if (config.REDIRECT) {
         request.redirect = config.REDIRECT;
+    }
+
+    if (config.KEEPALIVE) {
+        request.keepalive = true;
     }
 
     if (config.WITH_CREDENTIALS) {
@@ -5150,6 +5156,7 @@ export type OpenAPIConfig = {
     ON_CACHE_TIMEOUT?: ((operation: CacheErrorOperation, cacheKey: string, pending: Promise<unknown>) => void) | undefined;
     SMART_DOWNLOAD?: boolean | undefined;
     REDIRECT?: RequestRedirect | undefined;
+    KEEPALIVE?: boolean | undefined;
     ON_OPAQUE_REDIRECT?: ((response: Response) => void) | undefined;
 };
 
@@ -5170,6 +5177,7 @@ export const OpenAPI: OpenAPIConfig = {
     ON_CACHE_TIMEOUT: undefined,
     SMART_DOWNLOAD: false,
     REDIRECT: undefined,
+    KEEPALIVE: undefined,
     ON_OPAQUE_REDIRECT: undefined,
 };
 "
@@ -5390,6 +5398,10 @@ export const sendRequest = async (
 
     if (config.REDIRECT) {
         request.redirect = config.REDIRECT;
+    }
+
+    if (config.KEEPALIVE) {
+        request.keepalive = true;
     }
 
     if (config.WITH_CREDENTIALS) {
@@ -8658,6 +8670,7 @@ export type OpenAPIConfig = {
     ON_CACHE_TIMEOUT?: ((operation: CacheErrorOperation, cacheKey: string, pending: Promise<unknown>) => void) | undefined;
     SMART_DOWNLOAD?: boolean | undefined;
     REDIRECT?: RequestRedirect | undefined;
+    KEEPALIVE?: boolean | undefined;
     ON_OPAQUE_REDIRECT?: ((response: Response) => void) | undefined;
 };
 
@@ -8678,6 +8691,7 @@ export const OpenAPI: OpenAPIConfig = {
     ON_CACHE_TIMEOUT: undefined,
     SMART_DOWNLOAD: false,
     REDIRECT: undefined,
+    KEEPALIVE: undefined,
     ON_OPAQUE_REDIRECT: undefined,
 };
 "
@@ -8898,6 +8912,10 @@ export const sendRequest = async (
 
     if (config.REDIRECT) {
         request.redirect = config.REDIRECT;
+    }
+
+    if (config.KEEPALIVE) {
+        request.keepalive = true;
     }
 
     if (config.WITH_CREDENTIALS) {
